@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sur Tapri — सुर टपरी | Bollywood Radio for Every Mood</title>
+<meta name="description" content="Free Bollywood radio with four moods: golden-era classics, 90s tapri hits, new Bollywood, and Bhakti bhajans. Real songs, playing right on the page.">
+<meta name="theme-color" content="#1b0f0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sur Tapri — सुर टपरी | Bollywood Radio for Every Mood">
+<meta property="og:description" content="Four moods, one page: old classics, 90s tapri hits, new Bollywood, Bhakti bhajans. Press play, no sign-up.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231b0f0d' stroke='%23f2a63d' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23f2a63d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="bgLayer"><svg id="bgSvg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <div id="bgOverlay"></div>
+  <div id="bgParticles" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span>🎶 अब बज रहा है — a real jukebox, playing live on this page</span>
+        <span>No login. Pick a mood and press play.</span>
+        <span>4 moods, one tapri: Old · 90s · New Bollywood · Bhakti</span>
+        <span>🎶 अब बज रहा है — a real jukebox, playing live on this page</span>
+        <span>No login. Pick a mood and press play.</span>
+        <span>4 moods, one tapri: Old · 90s · New Bollywood · Bhakti</span>
+      </div>
+    </div>
+
+    <header>
+      <div class="brand">
+        <div class="disc"></div>
+        <div class="brand-text">
+          <small>Sur Tapri</small>
+          <div class="display">सुर टपरी</div>
+        </div>
+      </div>
+      <div class="status">
+        <div><span class="dot"></span><span>Radio ready</span></div>
+        <div class="clock" id="clock">--:--</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Free Bollywood Radio · No Sign-up</div>
+      <h1>Every mood has its <em>own</em> tapri.</h1>
+      <p>Old golden classics, 90s tapri hits, today's Bollywood, and Bhakti bhajans — four hand-picked mixes, playing right here on the page.</p>
+    </section>
+
+    <nav class="dial" id="dial"></nav>
+
+    <main>
+      <div class="now-glow">
+        <span class="lbl">Now glowing</span>
+        <div class="swatch" id="glowSwatch"></div>
+        <span id="glowText">Purani Yaadein — golden hills at dusk</span>
+      </div>
+
+      <div class="player-card">
+        <div class="player-frame" id="playerFrame">
+          <div class="player-loading" id="playerLoading">Tuning in…</div>
+          <div id="ytPlayer"></div>
+        </div>
+        <div class="player-meta">
+          <div>
+            <div class="player-title" id="playerTitle">Loading mix…</div>
+            <div class="player-sub" id="playerSub">Real audio, playing inline via YouTube</div>
+          </div>
+          <a class="player-fallback" id="playerFallback" href="#" target="_blank" rel="noopener">Trouble playing? Open on YouTube ↗</a>
+        </div>
+      </div>
+
+      <div class="panel-head">
+        <div>
+          <h2 id="panelTitle"></h2>
+          <div class="count" id="panelCount"></div>
+        </div>
+      </div>
+      <p class="track-note">Songs featured in this mix — tap one to jump the scene to its mood. Full mix plays continuously in the player above.</p>
+      <div id="trackList"></div>
+
+      <div class="about">
+        <h3>What is Sur Tapri?</h3>
+        <p>Sur Tapri (सुर टपरी — "melody tea-stall") is a small nostalgia radio built the way music actually plays at an Indian chai stall or paan shop: not one algorithm's guess, but a mood you pick yourself. Each mix plays inline through YouTube's official embedded player, so what you hear is music delivered through YouTube’s official embedded player.</p>
+        <div class="grid">
+          <div><div class="k">Purani Yaadein</div>Golden-era Hindi film music — Lata, Rafi, Kishore, Mukesh. The songs that started it all.</div>
+          <div><div class="k">90s Tapri Hits</div>The cassette-and-speaker era — Kumar Sanu, Alka Yagnik, Udit Narayan, Altaf Raja.</div>
+          <div><div class="k">New Bollywood</div>Current chartbusters and Gen-Z favourites, refreshed regularly.</div>
+          <div><div class="k">Bhakti Sagar</div>Morning aarti and bhajans — Anuradha Paudwal, Hariharan, and more.</div>
+          <div><div class="k">Bhojpuri Beats</div>Chartbusters from Pawan Singh, Khesari Lal Yadav, and Bhojpuri cinema.</div>
+          <div><div class="k">Trending Now</div>Whatever's most played this week — the songs everyone's humming.</div>
+          <div><div class="k">Holi Special</div>Colour-splashed dance anthems for the festival of colours.</div>
+          <div><div class="k">Wedding & Sangeet</div>Baraat entries, sangeet dance-offs, and mandap moments.</div>
+          <div><div class="k">Party & Dance</div>High-energy floor-fillers for when the volume needs to go up.</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span class="disc-mini"></span> Sur Tapri — a small nostalgia radio, made for pressing play and not thinking twice. Songs play via YouTube's official embedded player; rights belong to their respective labels and channels. Backgrounds are generated art, not real photos.
+    </footer>
+
+  </div><!-- /.page -->
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
