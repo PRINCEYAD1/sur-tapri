@@ -1,116 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sur Tapri — सुर टपरी | Bollywood Radio for Every Mood</title>
-<meta name="description" content="Free Bollywood radio with four moods: golden-era classics, 90s tapri hits, new Bollywood, and Bhakti bhajans. Real songs, playing right on the page.">
-<meta name="theme-color" content="#1b0f0d">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Sur Tapri — सुर टपरी | Bollywood Radio for Every Mood">
-<meta property="og:description" content="Four moods, one page: old classics, 90s tapri hits, new Bollywood, Bhakti bhajans. Press play, no sign-up.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231b0f0d' stroke='%23f2a63d' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23f2a63d'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://www.youtube.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sur Tapri — सुर टपरी | One Song at a Time</title>
+  <meta name="description" content="Sur Tapri is a mood-first Hindi music player. Pick a tapri, press play, and let the songs continue one by one.">
+  <meta name="theme-color" content="#17100d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2317100d' stroke='%23f0a23d' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23f0a23d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-  <div id="bgLayer"><svg id="bgSvg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax slice"></svg></div>
-  <div id="bgOverlay"></div>
-  <div id="bgParticles" aria-hidden="true"></div>
-
-  <div class="page">
-
-    <div class="ticker-wrap">
-      <div class="ticker">
-        <span>🎶 अब बज रहा है — a real jukebox, playing live on this page</span>
-        <span>No login. Pick a mood and press play.</span>
-        <span>4 moods, one tapri: Old · 90s · New Bollywood · Bhakti</span>
-        <span>🎶 अब बज रहा है — a real jukebox, playing live on this page</span>
-        <span>No login. Pick a mood and press play.</span>
-        <span>4 moods, one tapri: Old · 90s · New Bollywood · Bhakti</span>
-      </div>
-    </div>
-
-    <header>
-      <div class="brand">
-        <div class="disc"></div>
-        <div class="brand-text">
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Sur Tapri home">
+        <span class="brand-disc" aria-hidden="true"></span>
+        <span>
           <small>Sur Tapri</small>
-          <div class="display">सुर टपरी</div>
-        </div>
-      </div>
-      <div class="status">
-        <div><span class="dot"></span><span>Radio ready</span></div>
-        <div class="clock" id="clock">--:--</div>
+          <strong>सुर टपरी</strong>
+        </span>
+      </a>
+      <div class="top-status">
+        <span class="status-dot"></span>
+        <span id="statusText">Tapri ready</span>
+        <span class="clock" id="clock">--:--</span>
       </div>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow">Free Bollywood Radio · No Sign-up</div>
-      <h1>Every mood has its <em>own</em> tapri.</h1>
-      <p>Old golden classics, 90s tapri hits, today's Bollywood, and Bhakti bhajans — four hand-picked mixes, playing right here on the page.</p>
-    </section>
-
-    <nav class="dial" id="dial"></nav>
-
     <main>
-      <div class="now-glow">
-        <span class="lbl">Now glowing</span>
-        <div class="swatch" id="glowSwatch"></div>
-        <span id="glowText">Purani Yaadein — golden hills at dusk</span>
-      </div>
-
-      <div class="player-card">
-        <div class="player-frame" id="playerFrame">
-          <div class="player-loading" id="playerLoading">Tuning in…</div>
-          <div id="ytPlayer"></div>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">One song. One memory. Then the next.</span>
+          <h1>Your own little <em>music tapri.</em></h1>
+          <p>Pick a mood and Sur Tapri plays one MP3 at a time. No video player, no giant wall of songs — just the current track, simple controls, and what is coming next.</p>
         </div>
-        <div class="player-meta">
+      </section>
+
+      <nav class="mood-tabs" id="moodTabs" aria-label="Music moods"></nav>
+
+      <section class="stage" id="stage">
+        <div class="scene-copy">
+          <span class="scene-kicker">Now playing at</span>
+          <h2 id="sceneTitle">Purani Yaadein</h2>
+          <p id="sceneText">Golden-era songs, chai steam, and a slow evening.</p>
+        </div>
+
+        <div class="player-wrap">
+          <div class="live-pill"><span></span><b id="trackPosition">Track 1</b> at the tapri</div>
+
+          <article class="player-card" aria-label="Audio player">
+            <div class="cover" id="coverArt" aria-hidden="true">
+              <div class="cover-disc"></div>
+              <span id="coverMark">पुरानी</span>
+            </div>
+
+            <div class="player-main">
+              <div class="song-copy">
+                <span class="song-mood" id="songMood">Purani Yaadein</span>
+                <h3 id="songTitle">Lag Ja Gale</h3>
+                <p id="songArtist">Lata Mangeshkar</p>
+              </div>
+
+              <div class="timeline-row">
+                <span id="currentTime">0:00</span>
+                <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek through current song">
+                <span id="duration">0:00</span>
+              </div>
+
+              <div class="controls">
+                <button class="icon-btn secondary" id="shuffleBtn" type="button" aria-label="Toggle shuffle" title="Shuffle">↝</button>
+                <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous song">⏮</button>
+                <button class="play-btn" id="playBtn" type="button" aria-label="Play current song">▶</button>
+                <button class="icon-btn" id="nextBtn" type="button" aria-label="Next song">⏭</button>
+                <button class="icon-btn secondary" id="muteBtn" type="button" aria-label="Mute or unmute">🔊</button>
+              </div>
+
+              <div class="volume-row">
+                <span>Volume</span>
+                <input id="volumeBar" type="range" min="0" max="1" value="0.8" step="0.05" aria-label="Volume">
+              </div>
+
+              <p class="audio-note" id="audioNote">Add your licensed MP3 files to the matching <code>audio/</code> paths to enable playback.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="queue-section">
+        <div class="section-heading">
           <div>
-            <div class="player-title" id="playerTitle">Loading mix…</div>
-            <div class="player-sub" id="playerSub">Real audio, playing inline via YouTube</div>
+            <span class="eyebrow">Coming up</span>
+            <h2>Next at the tapri</h2>
           </div>
-          <a class="player-fallback" id="playerFallback" href="#" target="_blank" rel="noopener">Trouble playing? Open on YouTube ↗</a>
+          <span id="queueCount" class="queue-count"></span>
         </div>
-      </div>
+        <div class="queue" id="queue"></div>
+      </section>
 
-      <div class="panel-head">
+      <section class="about">
         <div>
-          <h2 id="panelTitle"></h2>
-          <div class="count" id="panelCount"></div>
+          <span class="eyebrow">How it works</span>
+          <h2>No more video jukebox.</h2>
         </div>
-      </div>
-      <p class="track-note">Songs featured in this mix — tap one to jump the scene to its mood. Full mix plays continuously in the player above.</p>
-      <div id="trackList"></div>
-
-      <div class="about">
-        <h3>What is Sur Tapri?</h3>
-        <p>Sur Tapri (सुर टपरी — "melody tea-stall") is a small nostalgia radio built the way music actually plays at an Indian chai stall or paan shop: not one algorithm's guess, but a mood you pick yourself. Each mix plays inline through YouTube's official embedded player, so what you hear is music delivered through YouTube’s official embedded player.</p>
-        <div class="grid">
-          <div><div class="k">Purani Yaadein</div>Golden-era Hindi film music — Lata, Rafi, Kishore, Mukesh. The songs that started it all.</div>
-          <div><div class="k">90s Tapri Hits</div>The cassette-and-speaker era — Kumar Sanu, Alka Yagnik, Udit Narayan, Altaf Raja.</div>
-          <div><div class="k">New Bollywood</div>Current chartbusters and Gen-Z favourites, refreshed regularly.</div>
-          <div><div class="k">Bhakti Sagar</div>Morning aarti and bhajans — Anuradha Paudwal, Hariharan, and more.</div>
-          <div><div class="k">Bhojpuri Beats</div>Chartbusters from Pawan Singh, Khesari Lal Yadav, and Bhojpuri cinema.</div>
-          <div><div class="k">Trending Now</div>Whatever's most played this week — the songs everyone's humming.</div>
-          <div><div class="k">Holi Special</div>Colour-splashed dance anthems for the festival of colours.</div>
-          <div><div class="k">Wedding & Sangeet</div>Baraat entries, sangeet dance-offs, and mandap moments.</div>
-          <div><div class="k">Party & Dance</div>High-energy floor-fillers for when the volume needs to go up.</div>
+        <div class="about-grid">
+          <p><b>Single-track playback.</b> The player loads exactly one MP3. When it ends, Sur Tapri automatically starts the next song.</p>
+          <p><b>Small queue.</b> Only a few upcoming songs are shown so the page stays calm instead of dumping the full catalogue on screen.</p>
+          <p><b>Mood switching.</b> Choose Old, 90s, New Bollywood, Bhakti, Bhojpuri, Trending, Holi, Wedding, or Party anytime.</p>
+          <p><b>Your audio files.</b> The interface is ready for MP3 files that you own or are licensed to host.</p>
         </div>
-      </div>
+      </section>
     </main>
 
     <footer>
-      <span class="disc-mini"></span> Sur Tapri — a small nostalgia radio, made for pressing play and not thinking twice. Songs play via YouTube's official embedded player; rights belong to their respective labels and channels. Backgrounds are generated art, not real photos.
+      <span class="footer-disc"></span>
+      Sur Tapri — a small nostalgia player built for one song at a time.
     </footer>
+  </div>
 
-  </div><!-- /.page -->
-
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <audio id="audioPlayer" preload="metadata"></audio>
   <script src="app.js"></script>
 </body>
 </html>
